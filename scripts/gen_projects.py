@@ -10,6 +10,10 @@ import html, sys
 # (key, name, url, hook, built with, why)
 GROUPS = [
     ('featured', [
+        ('head-neck-atlas', 'Head & Neck Atlas', 'https://willyclayton.github.io/anatomy/',
+         'A labeled 3D head and neck you can dissect layer by layer, slice like an MRI, and trace every artery and nerve.',
+         'Three.js, Z-Anatomy, Node',
+         'Anatomy is easier to learn in 3D than from a flat textbook page.'),
         ('bracket-lab', 'The Bracket Lab', 'https://the-bracket-lab.vercel.app/',
          'Six AI models fill out a March Madness bracket and get scored as the games play out.',
          'Next.js, Claude, Stripe, Redis',
