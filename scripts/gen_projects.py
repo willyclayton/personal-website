@@ -33,7 +33,7 @@ GROUPS = [
         ('anatomy', 'Head & Neck Atlas', 'https://willyclayton.github.io/anatomy/',
          'Over 1,000 labeled parts of the head and neck in 3D, plus MRI-style slices.',
          'Three.js, Node, Z-Anatomy data',
-         'Anatomy is easier to learn when you can turn it around and cut through it.'),
+         'My dad wanted an easier way to study the head: teeth, veins and every part.'),
     ]),
     ('sports', [
         ('masters', 'Masters 2026', 'https://green-jacket-lab.vercel.app/',
