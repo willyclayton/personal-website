@@ -30,6 +30,10 @@ GROUPS = [
          'Every hockey team from the NHL to juniors on one map, linked by the players they share.',
          'D3, TopoJSON, Python, GitHub Actions',
          'To see how the hockey world connects, from the NHL down to juniors.'),
+        ('anatomy', 'Head & Neck Atlas', 'https://willyclayton.github.io/anatomy/',
+         'Over 1,000 labeled parts of the head and neck in 3D, plus MRI-style slices.',
+         'Three.js, Node, Z-Anatomy data',
+         'Anatomy is easier to learn when you can turn it around and cut through it.'),
     ]),
     ('sports', [
         ('masters', 'Masters 2026', 'https://green-jacket-lab.vercel.app/',
