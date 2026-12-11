@@ -10,6 +10,10 @@ import html, sys
 # (key, name, url, hook, built with, why)
 GROUPS = [
     ('featured', [
+        ('gatech-history', 'Georgia Tech, Year by Year', 'https://willyclayton.github.io/gatech-history/gatech/',
+         "Georgia Tech's campus in 3D, any year from 1885 to today, each building rising the year it was built.",
+         'Three.js, USGS lidar, OpenStreetMap, Python',
+         'To watch Tech grow from one hill into the campus it is today.'),
         ('bracket-lab', 'The Bracket Lab', 'https://the-bracket-lab.vercel.app/',
          'Six AI models fill out a March Madness bracket and get scored as the games play out.',
          'Next.js, Claude, Stripe, Redis',
