@@ -57,10 +57,11 @@
 
 <header class="bar">
   <nav class="tabs" aria-label="Sections">
-    <a href="#home" data-tab="home">home</a>
-    <a href="#work" data-tab="work">work</a>
-    <a href="#projects" data-tab="projects">projects</a>
-    <a href="#about" data-tab="about">about</a>
+    <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3Z"/></svg>home</a>
+    <a href="#work" data-tab="work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3ZM8 7V4h8v3M3 12h18m-9 0v3"/></svg>work</a>
+    <a href="#projects" data-tab="projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"/></svg>projects</a>
+    <a href="#photos" data-tab="photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>photos</a>
+    <a href="#about" data-tab="about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg>about</a>
   </nav>
 </header>
 
@@ -68,7 +69,12 @@
 
   <!-- HOME: just the hello. -->
   <section id="home" class="panel" aria-labelledby="home-h">
-    <div class="hero">
+    <div class="hero" data-scene="name">
+      <svg class="sketch" viewBox="0 0 130 66" aria-hidden="true">
+        <path class="pipeline" pathLength="1" d="M4 21h24v24H4zM28 33h15l12-16h19m-31 16 12 16h19M74 7h20v20H74zM74 39h20v20H74zM94 17l16 16-16 16m16-16h16"/>
+        <g class="prints"><path d="M20 20l35-12 15 43-35 12zM24 23l29-10 9 27-29 10z"/>
+        <g class="slip"><path d="M65 6l43 8-9 50-43-8zM69 11l34 6-6 32-34-6zM65 36l13-9 7 9 6-3 7 9"/></g></g>
+      </svg>
       <h1 id="home-h" class="type">
         <span class="sr-only">Hello, I'm Will Clayton.</span>
         <span aria-hidden="true">
@@ -77,6 +83,15 @@
         </span>
       </h1>
       <button class="type-toggle" type="button" aria-label="Pause the typing animation">pause</button>
+      <div class="city">
+        <svg viewBox="0 0 600 115" aria-hidden="true">
+          <circle class="day" cx="406" cy="42" r="13"/>
+          <path class="night" d="M407 28a14 14 0 1 0 12 19 15 15 0 0 1-12-19ZM310 19v6m-3-3h6m146 8v6m-3-3h6M62 46h5m-2-3v6"/>
+          <path pathLength="1" class="buildings" d="M1 100h31V89h18V76h14v24h11V64h19v21h11V49h10V25h6V5v20h11V5v20h5v16h7v35h13V61h11v39h10V84h16V70h11V57h10V45h10v55h10V72h12V52h12V24v28h5v23h14V64h19v36h14V79h12V62h19v18h9l6-46V18v16h14V18v16l7 66h15V82h15V71h12v29h22V90h17v10h149M355 42l18 22-21 25m18-47-16 22 22 25M482 100l16-25 16 25m-16-45v40m-20-20h40m-34-14 28 28m0-28-28 28M48 107h79m9 0h38m135 0h90m70 0h63"/>
+          <circle cx="498" cy="75" r="20"/>
+        </svg>
+        <span>chicago, il</span> <time></time>
+      </div>
     </div>
   </section>
 
@@ -433,17 +448,13 @@
       </details>
     </div>
 
-    <h3 class="group"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>photography</h3>
-    <div class="rows">
-      <details class="row proj">
-        <summary><span class="t"><span class="n">Photography</span><span class="hook">146 photos from trips, on a wall and a map.</span></span></summary>
-        <div class="body">
-          <a class="shot" href="https://photos.willyclayton.com"><img src="/assets/projects/photography.webp" alt="Photography screenshot" width="1152" height="720" loading="lazy" decoding="async"></a>
-          <dl class="facts"><div><dt>built with</dt><dd>Cloudflare Pages</dd></div><div><dt>why</dt><dd>My semi-professional attempt at a photography site.</dd></div></dl>
-          <p class="meta"><a href="https://photos.willyclayton.com">open site ↗</a></p>
-        </div>
-      </details>
-    </div>
+  </section>
+
+  <section id="photos" class="panel" aria-labelledby="photos-h">
+    <h2 id="photos-h" class="panel-title">Photography</h2>
+    <a class="shot" href="https://photos.willyclayton.com"><img src="/assets/projects/photography.webp" alt="Open my travel photography gallery" width="1152" height="720" loading="lazy"></a>
+    <p>146 photos from my trips, on a wall and a map.</p>
+    <p class="meta"><a href="https://photos.willyclayton.com">explore the gallery ↗</a></p>
   </section>
 
   <!-- ABOUT -->

@@ -6,11 +6,12 @@
 
   /* ---------------- Tabs (hash routing) ---------------- */
 
-  const TABS = ['home', 'work', 'projects', 'about'];
+  const TABS = ['home', 'work', 'projects', 'photos', 'about'];
   const TITLES = {
     home: 'Will Clayton',
     work: 'Work · Will Clayton',
     projects: 'Projects · Will Clayton',
+    photos: 'Photography · Will Clayton',
     about: 'About · Will Clayton',
   };
   const panels = {};
@@ -152,20 +153,13 @@
     // Lines can wrap: the reserved height fits two lines on desktop and three on phones.
     const lines = [
       'a solutions engineer.',
-      'a Georgia Tech grad.',
       'based in Chicago.',
-      'a Braves fan.',
-      'a golfer.',
-      'an OK golfer.',
       'a photographer.',
       'a really really amateur photographer.',
-      'a skier.',
-      'a DIY-er.',
-      'a tinkerer.',
-      'a problem solver.',
-      'a lifelong learner.',
       NAME,
     ];
+    const scenes = ['engineer', 'chicago', 'camera', 'oops', 'name'];
+    const hero = heading.closest('.hero');
     const BASE = 55;      // ms per character, plus up to JITTER of randomness
     const JITTER = 45;
     const PUNCT = 260;    // a beat after punctuation
@@ -222,6 +216,7 @@
     }
     function next(prev, n) {
       const text = lines[n];
+      hero.dataset.scene = scenes[n];
       // Only delete back to what the two lines share ("a "), like a person would.
       const k = common(prev, text);
       const done = () => {
@@ -263,6 +258,7 @@
       clearTimeout(timer);
       pending = null;
       finished = true;
+      hero.dataset.scene = 'name';
       render(NAME, NAME.length);
       heading.classList.remove('typing');
       heading.classList.add('done');
@@ -310,10 +306,12 @@
     });
 
     return {
-      // Called whenever the Home tab is shown: types every time you land on Home.
+      // Called whenever the Home tab is shown: play once per page load.
       resume() {
         onHome = true;
-        if (!started || finished) return start();
+        if (reduceMotion.matches) return finish();
+        if (!started) return start();
+        if (finished) return;
         if (pending) at(250, pending);
       },
       // Called when another tab is shown.
@@ -347,12 +345,46 @@
   darkQuery.addEventListener('change', syncThemeUI);
   syncThemeUI();
 
-  /* ---------------- Top bar border on scroll ---------------- */
+  const clock = document.querySelector('.city time');
+  const chicago = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Chicago', hourCycle: 'h23', hour: '2-digit', minute: '2-digit'
+  });
+  function tick() {
+    const local = chicago.format(new Date());
+    const hour = Number(local.slice(0, 2));
+    clock.textContent = local;
+    clock.parentElement.classList.toggle('after-dark', hour < 6 || hour >= 19);
+  }
+  tick();
+  setInterval(tick, 15000);
 
-  const bar = document.querySelector('.bar');
-  const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 4);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  // Keep the preview in the empty margin, away from project descriptions.
+  const preview = document.createElement('img');
+  preview.className = 'peek';
+  preview.alt = '';
+  document.body.append(preview);
+  const canPreview = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1100px) and (prefers-reduced-motion: no-preference)');
+  const hidePreview = () => preview.classList.remove('visible');
+  document.querySelectorAll('.proj > summary').forEach(summary => {
+    const shot = summary.parentElement.querySelector('.shot img');
+    if (!shot) return;
+    summary.addEventListener('pointermove', e => {
+      if (!canPreview.matches || summary.parentElement.open || e.pointerType === 'touch') return hidePreview();
+      if (preview.src !== shot.src) preview.src = shot.src;
+      const box = summary.getBoundingClientRect();
+      const width = Math.min(310, box.left - 30, innerWidth - box.right - 30);
+      if (width < 135) return hidePreview();
+      preview.style.width = width + 'px';
+      preview.style.left = (e.clientX < innerWidth / 2 ? box.right + 14 : box.left - width - 14) + 'px';
+      preview.style.top = Math.max(8, Math.min(innerHeight - width * .625 - 12, e.clientY - width * .3125)) + 'px';
+      preview.classList.add('visible');
+    });
+    summary.addEventListener('pointerleave', hidePreview);
+    summary.addEventListener('click', hidePreview);
+  });
+  ['scroll', 'resize', 'hashchange', 'keydown', 'blur'].forEach(event => window.addEventListener(event, hidePreview));
+  canPreview.addEventListener('change', hidePreview);
+  preview.addEventListener('error', hidePreview);
 
   /* ---------------- Testimonials: one at a time ---------------- */
 
@@ -455,4 +487,3 @@
   window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(split, 150); });
   if (document.fonts) document.fonts.ready.then(() => { lastW = 0; split(); });
 })();
-
