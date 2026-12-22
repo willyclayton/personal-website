@@ -10,6 +10,10 @@ import html, sys
 # (key, name, url, hook, built with, why)
 GROUPS = [
     ('featured', [
+        ('wrigley', 'Wrigley Field Through Time', 'https://willyclayton.github.io/wrigley/',
+         'Walk around Wrigley Field in 3D, any year from 1914 to today.',
+         'Three.js, TypeScript, Retrosheet, OpenStreetMap',
+         'To see the park and its block as they stood in any season.'),
         ('gatech-history', 'Georgia Tech, Year by Year', 'https://willyclayton.github.io/gatech-history/gatech/',
          "Georgia Tech's campus in 3D, any year from 1885 to today, each building rising the year it was built.",
          'Three.js, USGS lidar, OpenStreetMap, Python',
@@ -66,6 +70,12 @@ GROUPS = [
          'HTML, Vercel', 'To follow the Kelly Cup in one place.'),
     ]),
     ('maps & travel', [
+        ('earth', 'Earth Machine', 'https://willyclayton.github.io/earth/',
+         'A 3D globe you can spin, with recent earthquakes, wildfires and the space station.',
+         'Three.js, USGS, NASA, CelesTrak', "To see what's happening around the planet in one place."),
+        ('somewhere', 'Somewhere', 'https://willyclayton.github.io/somwhere/',
+         'Set what matters to you and see which US towns fit best.',
+         'Next.js, MapLibre, Census and NOAA data', 'To help you find where you belong.'),
         ('only-trains', 'Only Trains', 'https://only-trains.vercel.app/',
          'Pick two points anywhere and get there using only trains and walking.',
          'Next.js, MapLibre, Transitous', 'To see how far trains alone can take you.'),
@@ -89,6 +99,9 @@ GROUPS = [
         ('spire', 'Spire', 'https://spire-phi.vercel.app',
          'Point your phone at the skyline to learn what each building is.',
          'React, MapLibre, phone sensors', 'To answer "what is that building?"'),
+        ('cta-commute', 'CTA Commute Tracker', 'https://github.com/willyclayton/claude-test',
+         'Which Brown or Purple Line train at Diversey you can still catch, and when to leave.',
+         'Python, Flask, CTA API', 'My first Claude Code project.'),
         ('wall-dashboard', 'Wall Dashboard', 'https://effortless-parfait-18ceea.netlify.app/',
          'Trains, weather and scores on a tablet by the door.',
          'HTML, CTA API', 'A use for an old Android tablet.'),
@@ -128,6 +141,10 @@ CAMERA = ('<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="fa
 e = html.escape
 
 
+def link_text(url):
+    return 'view code ↗' if url.startswith('https://github.com/') else 'open site ↗'
+
+
 def project(key, name, url, hook, tools, why, featured):
     thumb = (f'<img class="thumb" src="/assets/projects/{key}.webp" alt="" width="1152" height="720" decoding="async">'
              if featured else '')
@@ -137,7 +154,7 @@ def project(key, name, url, hook, tools, why, featured):
         '        <div class="body">',
         f'          <a class="shot" href="{url}"><img src="/assets/projects/{key}.webp" alt="{e(name)} screenshot" width="1152" height="720" loading="lazy" decoding="async"></a>',
         f'          <dl class="facts"><div><dt>built with</dt><dd>{e(tools)}</dd></div><div><dt>why</dt><dd>{e(why)}</dd></div></dl>',
-        f'          <p class="meta"><a href="{url}">open site ↗</a></p>',
+        f'          <p class="meta"><a href="{url}">{link_text(url)}</a></p>',
         '        </div>',
         '      </details>',
     ])
