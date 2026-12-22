@@ -1,4 +1,4 @@
-/* willyclayton.com: one page, four tabs, no framework. */
+/* willyclayton.com: one page, five tabs, no framework. */
 
 @font-face {
   font-family: "Geist";
@@ -87,47 +87,98 @@ a:hover { text-decoration-color: currentColor; }
 }
 .skip:focus { top: 1rem; }
 
-/* ---------- Top bar: the four tabs ---------- */
-
+/* Persistent dock */
+html { scroll-padding: 1rem 0 calc(6rem + env(safe-area-inset-bottom)); }
+body { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+.foot { padding-bottom: .75rem; }
 .bar {
-  position: sticky;
-  top: 0;
+  position: fixed;
   z-index: 20;
-  display: flex;
-  align-items: center;
-  height: var(--bar-h);
-  /* Line the tabs up with the content column on wide screens. */
-  padding: env(safe-area-inset-top) max(var(--gutter), calc((100% - 46rem) / 2 + var(--gutter))) 0;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid transparent;
-  font-family: var(--mono);
-  font-size: .9375rem;
-  transition: border-color .3s;
+  bottom: calc(.8rem + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(31rem, 96%);
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 6px 24px #0001;
 }
-.bar.scrolled { border-bottom-color: var(--line); }
-
-.tabs { position: relative; display: flex; gap: 1.5rem; }
+.tabs { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); }
 .tabs a {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  min-height: 44px;
+  gap: 4px;
+  min-height: 54px;
   color: var(--muted);
+  font: clamp(.63rem, 2.8vw, .8rem) var(--mono);
   text-decoration: none;
-  transition: color .25s;
 }
-.tabs a:hover, .tabs a[aria-current="page"] { color: var(--fg); }
-/* The line under the current tab glides to the new one. main.js positions it. */
+.tabs a:is(:hover,[aria-current]) { color: var(--fg); }
+.tabs svg, .city svg, .sketch {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tabs svg { width: 19px; transition: transform .2s; }
+.tabs a:hover svg { transform: translateY(-2px); }
 .tabs .ink {
   position: absolute;
-  left: 0;
-  bottom: 6px;
-  width: 0;
-  height: 1px;
-  background: var(--fg);
-  transition: transform .5s var(--ease), width .5s var(--ease);
+  inset: 0 auto 0 0;
+  z-index: -1;
+  border-radius: 17px;
+  background: color-mix(in srgb, var(--fg) 9%, transparent);
+  transition: transform .32s var(--ease), width .32s var(--ease);
+}
+.hero { position: relative; padding-top: 62px; }
+.sketch { position: absolute; width: 108px; top: 0; left: 0; }
+.sketch > *, .night, .after-dark .day { display: none; }
+.after-dark .night, [data-scene="engineer"] .pipeline,
+:is([data-scene="camera"],[data-scene="oops"]) .prints { display: inline; }
+.city { width: 100%; color: var(--muted); font: .75rem var(--mono); }
+.city svg { margin: 1rem 0 .4rem; width: 100%; }
+.city time { float: right; }
+.peek {
+  position: fixed;
+  z-index: 10;
   pointer-events: none;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  border-radius: 9px;
+  box-shadow: 0 8px 36px #0002;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.peek.visible { opacity: 1; }
+[data-scene="name"] .typed { position: relative; }
+[data-scene="name"] .typed::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: .14em;
+  border-top: .055em solid;
+  border-radius: 50%;
+  transform: rotate(-3deg);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-scene="name"] .typed::after { animation: underline .55s both; }
+  [data-scene="chicago"] .buildings, .pipeline { stroke-dasharray: 1; animation: trace 1.3s both; }
+  [data-scene="oops"] .slip { animation: drop .7s .45s both; }
+  [data-scene="camera"] .prints { animation: develop .55s both; }
+}
+@keyframes underline { from { transform: scaleX(0); } }
+@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes drop { to { transform: translate(35px, 60px) rotate(18deg); opacity: 0; } }
+@keyframes develop { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .tabs svg { transition: none; }
+  .type-toggle { display: none; }
 }
 
 /* ---------- Panels ---------- */
@@ -175,7 +226,7 @@ main:focus, .panel [tabindex="-1"]:focus { outline: none; }
 
 /* ---------- Home: just the hello, centered ---------- */
 
-.js #home:not([hidden]) { flex: 1; display: flex; align-items: center; justify-content: center; padding-bottom: 4rem; }
+.js #home:not([hidden]) { flex: 1; display: flex; align-items: center; justify-content: center; padding-bottom: 0; }
 /* As wide as the longest line, so the block never shifts while it types. */
 .hero {
   display: flex;
@@ -307,7 +358,7 @@ html:not(.js) .type-toggle { display: none; }
   width: 100%;
   max-width: 46rem;
   margin: 0 auto;
-  padding: 1rem var(--gutter) calc(1.5rem + env(safe-area-inset-bottom));
+  padding: 1rem var(--gutter) .75rem;
   font-family: var(--mono);
   font-size: .8125rem;
   color: var(--muted);
